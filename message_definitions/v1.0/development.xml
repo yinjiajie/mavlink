@@ -601,5 +601,14 @@
       <field type="float[4]" name="q_sensor">Quaternion of the sensor's orientation from TARGET_OBS_FRAME to vehicle-carried NED. (Ignored if set to (0,0,0,0)) (w, x, y, z order, zero-rotation is 1, 0, 0, 0)</field>
       <field type="uint8_t" name="type" enum="LANDING_TARGET_TYPE">Type of target</field>
     </message>
+    <message id="52500" name="ACTIVATION_STATUS">
+      <description>Activation state sent from the RK3588 companion computer to the flight controller.</description>
+      <field type="uint8_t" name="active">Activation flag. 1 means activated, 0 means not activated.</field>
+      <field type="int32_t" name="request_id">Request ID provided by the companion computer.</field>
+    </message>
+    <message id="52501" name="ACTIVATION_REPLY">
+      <description>Activation reply sent by the flight controller after receiving ACTIVATION_STATUS.</description>
+      <field type="int32_t" name="request_id">Request ID echoed from ACTIVATION_STATUS.</field>
+    </message>
   </messages>
 </mavlink>
